@@ -1,7 +1,9 @@
 FROM ubuntu:noble AS solonet
 
 ARG SOLONET_VERSION=dev
-ARG MONAD_VERSION=0.16.7
+ARG MONAD_VERSION=0.17.0
+# monad-rpc ships in monad-services since monad 0.17.0
+ARG MONAD_SERVICES_VERSION=0.1.0
 
 ENV ETH_RPC_URL="http://localhost:8080"
 ENV SOLONET_VERSION=${SOLONET_VERSION}
@@ -129,18 +131,18 @@ RUN --mount=type=cache,id=cargo-registry,target=/usr/local/cargo/registry \
 FROM solonet AS install-remote
 COPY --from=builder-remote /app/package/monad_0.0.0_amd64.deb /app/package/monad_0.0.0_amd64.deb
 RUN apt-get update \
-    && apt-get install --allow-downgrades -y /app/package/monad_0.0.0_amd64.deb \
+    && apt-get install --allow-downgrades -y /app/package/monad_0.0.0_amd64.deb monad-services=${MONAD_SERVICES_VERSION} \
     && rm -rf /var/lib/apt/lists/*
 ###################################################################
 FROM solonet AS install-local
 COPY --from=builder-local /app/package/monad_0.0.0_amd64.deb /app/package/monad_0.0.0_amd64.deb
 RUN apt-get update \
-    && apt-get install --allow-downgrades -y /app/package/monad_0.0.0_amd64.deb \
+    && apt-get install --allow-downgrades -y /app/package/monad_0.0.0_amd64.deb monad-services=${MONAD_SERVICES_VERSION} \
     && rm -rf /var/lib/apt/lists/*
 ###################################################################
 FROM solonet AS install-apt
 RUN apt-get update \
-    && apt-get install -y monad=${MONAD_VERSION} \
+    && apt-get install -y monad=${MONAD_VERSION} monad-services=${MONAD_SERVICES_VERSION} \
     && rm -rf /var/lib/apt/lists/*
 ###################################################################
 FROM install-apt AS default

@@ -22,7 +22,6 @@ cargo build -vv --release \
   --bin monad-node \
   --bin monad-keystore \
   --bin monad-debug-node \
-  --bin monad-rpc \
   --bin monad-archiver \
   --bin monad-archive-checker \
   --bin monad-indexer \

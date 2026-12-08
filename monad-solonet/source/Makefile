@@ -1,7 +1,7 @@
 .PHONY: monad-builder clone-monad-bft
 
-MONAD_BUILDER_REF ?= v0.16.7
-MONAD_BFT_REF ?= v0.16.7
+MONAD_BUILDER_REF ?= v0.17.0
+MONAD_BFT_REF ?= v0.17.0
 
 all: monad-builder clone-monad-bft
 
