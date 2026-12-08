@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/monad-xyz/monad-solonet/compare/v0.9.1...v0.10.0) (2026-12-08)
+
+
+### Miscellaneous Chores
+
+* release 0.10.0 ([#48](https://github.com/monad-xyz/monad-solonet/issues/48)) ([2ccd4ab](https://github.com/monad-xyz/monad-solonet/commit/2ccd4abafc947525fc6b4f1138fbf1563fa2474f))
+
 ## [0.9.1](https://github.com/monad-crypto/monad-solonet/compare/v0.9.0...v0.9.1) (2026-10-13)
 
 
