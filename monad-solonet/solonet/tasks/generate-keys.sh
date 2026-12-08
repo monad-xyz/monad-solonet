@@ -54,7 +54,6 @@ sig_out=$(
     --ip "$CONTAINER_IP_ADDRESS" \
     --tcp-port 8000 \
     --authenticated-udp-port 8001 \
-    --direct-udp-port 8002 \
     --keystore-path "/shared/keys/$NODE_ID/id-secp" \
     --password "${KEYSTORE_PASSWORD}" \
     --self-record-seq-num 0
@@ -73,7 +72,6 @@ staking_delegate_amount: $STAKING_DELEGATE_AMOUNT
 address: $CONTAINER_IP_ADDRESS
 tcp_port: 8000
 auth_port: 8001
-direct_udp_port: 8002
 self_record_seq_num: 0
 self_name_record_sig: $SELF_NAME_RECORD_SIG
 secp256k1:
