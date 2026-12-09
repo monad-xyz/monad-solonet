@@ -12,6 +12,8 @@ Solonet supports three build modes, controlled by the `target` in `docker-compos
 
 ## Prerequisites
 
+Since monad 0.17.0, `monad-rpc` is no longer part of monad-bft: every target installs it from the `monad-services` APT package (`MONAD_SERVICES_VERSION`), including source builds.
+
 All source builds (`install-remote` and `install-local`) require the `monad-builder` Docker image, which contains the full Rust + C++ toolchain used to compile Monad.
 
 Build it once from the upstream repo's Dockerfile:
@@ -21,10 +23,10 @@ cd monad-solonet/source/
 make monad-builder
 ```
 
-By default this fetches the builder Dockerfile tagged at `v0.16.7`. To use a different ref:
+By default this fetches the builder Dockerfile tagged at `v0.17.0`. To use a different ref:
 
 ```sh
-make monad-builder MONAD_BUILDER_REF=v0.16.7
+make monad-builder MONAD_BUILDER_REF=v0.17.0
 ```
 
 ---
@@ -38,7 +40,8 @@ build:
   context: monad-solonet
   target: install-apt
   args:
-    MONAD_VERSION: 0.16.7
+    MONAD_VERSION: 0.17.0
+    MONAD_SERVICES_VERSION: 0.1.0   # provides monad-rpc
 ```
 
 Then start Solonet:
@@ -61,7 +64,7 @@ build:
   target: install-remote
   args:
     MONAD_BFT_REPO_URL: "https://github.com/category-labs/monad-bft.git"
-    MONAD_BFT_REPO_TARGET: "v0.16.7"   # branch, tag, or full commit hash
+    MONAD_BFT_REPO_TARGET: "v0.17.0"   # branch, tag, or full commit hash
 ```
 
 Then start Solonet:
@@ -90,7 +93,7 @@ That location is only a convention. The source is passed as a **named build cont
 To clone a specific branch or tag:
 
 ```sh
-make clone-monad-bft MONAD_BFT_REF=v0.16.7
+make clone-monad-bft MONAD_BFT_REF=v0.17.0
 ```
 
 ### 2. Configure docker-compose.yaml

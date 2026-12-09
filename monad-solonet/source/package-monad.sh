@@ -20,7 +20,6 @@ cp target/release/monad-indexer ../package/usr/local/bin/
 cp target/release/monad-block-writer ../package/usr/local/bin/
 cp target/release/monad-keystore ../package/usr/local/bin/
 cp target/release/monad-node ../package/usr/local/bin/
-cp target/release/monad-rpc ../package/usr/local/bin/
 
 # C++ binaries
 cp /build/category/mpt/monad-mpt ../package/usr/local/bin/
